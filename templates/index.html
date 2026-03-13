@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gomoku</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg', v=asset_versions['favicon.svg']) }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_versions['style.css']) }}">
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel hero">
+        <div>
+          <p class="eyebrow">gomoku.micuks.click</p>
+          <h1>五子棋</h1>
+          <p id="status-text">正在检查服务状态...</p>
+        </div>
+        <div class="controls">
+          <button id="new-player-first">我先手</button>
+          <button id="new-ai-first" class="secondary">AI 先手</button>
+          <button id="undo" class="secondary" disabled>悔棋</button>
+          <button id="resign" class="danger" disabled>认输</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="meta">
+          <div><span>当前状态</span><strong id="message">未开始</strong></div>
+          <div><span>AI 引擎</span><strong id="engine">检测中</strong></div>
+        </div>
+        <div id="board" class="board" aria-label="gomoku board"></div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js', v=asset_versions['app.js']) }}"></script>
+  </body>
+</html>

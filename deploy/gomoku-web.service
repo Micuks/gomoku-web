@@ -1,0 +1,14 @@
+[Unit]
+Description=Gomoku Web Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/.openclaw/workspace/gomoku-web
+Environment=USE_RAPFI=true
+ExecStart=/usr/bin/python3 /root/.openclaw/workspace/gomoku-web/app.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
